@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración | Estudio Jurídico Marco Zárate</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 🔐 PANTALLA DE INGRESO (LOGIN) -->
+  <div id="login-screen" class="admin-login-body">
+    <div class="admin-login-card">
+      <div class="admin-login-logo">
+        <span class="logo-main" style="font-size:2rem">M. <span>Zárate</span></span>
+        <div class="logo-sub" style="font-size:0.75rem;margin-top:2px">Panel de Administración</div>
+      </div>
+      
+      <div class="admin-login-error" id="login-error-msg">Usuario o contraseña incorrectos.</div>
+      
+      <form id="admin-login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="admin-user" class="form-label" style="color:var(--color-text-light)">Usuario</label>
+          <input type="text" id="admin-user" class="form-input admin-input" placeholder="Ej. admin" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="admin-pass" class="form-label" style="color:var(--color-text-light)">Contraseña</label>
+          <input type="password" id="admin-pass" class="form-input admin-input" placeholder="••••••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary form-btn" style="margin-top:1.5rem">Ingresar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🖥️ PANEL DE CONTROL PRINCIPAL (DASHBOARD) -->
+  <div id="admin-dashboard" style="display:none">
+    
+    <!-- HEADER -->
+    <header class="admin-header">
+      <div class="container">
+        <div class="admin-brand">
+          <a href="index.html" class="logo" style="pointer-events:auto">
+            <span class="logo-main">Marco <span>Zárate</span></span>
+          </a>
+          <span class="admin-badge">CMS Panel</span>
+        </div>
+        
+        <div class="admin-user">
+          <span style="font-size:0.85rem;color:var(--color-text-muted-light)" id="admin-username-display">Hola, Administrador</span>
+          <button id="btn-logout" class="btn btn-secondary btn-logout">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT LAYOUT -->
+    <main class="container">
+      <div class="admin-layout">
+        
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+          <button class="admin-nav-btn active" data-target="panel-generales">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Perfil y Textos
+          </button>
+          <button class="admin-nav-btn" data-target="panel-servicios">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Servicios (Áreas)
+          </button>
+          <button class="admin-nav-btn" data-target="panel-faqs">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Preguntas Frecuentes
+          </button>
+        </aside>
+
+        <!-- PANELES DE EDICIÓN -->
+        <section style="padding:0;width:100%">
+          
+          <!-- 1. PERFIL Y TEXTOS GENERALES -->
+          <div class="admin-panel-card active" id="panel-generales">
+            <h2 class="admin-panel-title">Perfil y Datos de Contacto</h2>
+            <p class="admin-panel-subtitle">Modifique los datos profesionales básicos e imágenes.</p>
+            
+            <form id="form-perfil">
+              <div class="admin-form-row">
+                <div class="form-group">
+                  <label class="form-label" style="color:white">Nombre Completo</label>
+                  <input type="text" id="perfil-nombre" class="form-input admin-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="color:white">Matrícula Profesional</label>
+                  <input type="text" id="perfil-matricula" class="form-input admin-input" required>
+                </div>
+              </div>
+
+              <div class="admin-form-row" style="margin-top:1rem">
+                <div class="form-group">
+                  <label class="form-label" style="color:white">Teléfono de Contacto</label>
+                  <input type="text" id="perfil-telefono" class="form-input admin-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="color:white">Correo Electrónico</label>
+                  <input type="email" id="perfil-email" class="form-input admin-input" required>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:1.5rem">
+                <div class="admin-img-preview-group">
+                  <img src="" alt="Previsualización" class="admin-img-preview" id="profile-img-preview">
+                  <div>
+                    <label class="form-label" style="color:white">Ruta de Foto del Profesional</label>
+                    <input type="text" id="perfil-foto" class="form-input admin-input" placeholder="img/profile.jpg">
+                    <span style="font-size:0.75rem;color:var(--color-text-muted-light)">Copie la foto en la carpeta 'img' y escriba la ruta relativa aquí.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:2.5rem;border-top:1px solid rgba(255,255,255,0.05);padding-top:1.5rem">
+                <h3 class="admin-panel-title" style="font-size:1.4rem">Descripción "Sobre Mí"</h3>
+                <textarea id="perfil-sobremi" class="form-textarea form-input admin-input" style="min-height:140px" required></textarea>
+              </div>
+            </form>
+          </div>
+
+          <!-- 2. SERVICIOS Y ÁREAS -->
+          <div class="admin-panel-card" id="panel-servicios">
+            <h2 class="admin-panel-title">Servicios y Áreas de Práctica</h2>
+            <p class="admin-panel-subtitle">Edite los textos y listados de Divorcios y Sucesiones.</p>
+            
+            <form id="form-servicios">
+              <!-- ÁREA DIVORCIOS -->
+              <h3 class="admin-panel-title" style="font-size:1.5rem;color:var(--color-accent);margin-bottom:1rem">1. Área Divorcios</h3>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Título de Sección</label>
+                <input type="text" id="srv-divorcios-titulo" class="form-input admin-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Subtítulo Descriptivo</label>
+                <input type="text" id="srv-divorcios-sub" class="form-input admin-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Servicios Ofrecidos (Uno por línea)</label>
+                <textarea id="srv-divorcios-lista" class="form-textarea form-input admin-input" style="min-height:120px" required></textarea>
+              </div>
+
+              <!-- ÁREA SUCESIONES -->
+              <h3 class="admin-panel-title" style="font-size:1.5rem;color:var(--color-accent);margin-top:3rem;margin-bottom:1rem">2. Área Sucesiones</h3>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Título de Sección</label>
+                <input type="text" id="srv-sucesiones-titulo" class="form-input admin-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Subtítulo Descriptivo</label>
+                <input type="text" id="srv-sucesiones-sub" class="form-input admin-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Servicios Ofrecidos (Uno por línea)</label>
+                <textarea id="srv-sucesiones-lista" class="form-textarea form-input admin-input" style="min-height:120px" required></textarea>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3. PREGUNTAS FRECUENTES -->
+          <div class="admin-panel-card" id="panel-faqs">
+            <h2 class="admin-panel-title">Preguntas Frecuentes (FAQs)</h2>
+            <p class="admin-panel-subtitle">Administre la lista completa de las preguntas y respuestas.</p>
+            
+            <div id="admin-faq-editor-container">
+              <!-- Render dinámico de FAQs editor -->
+            </div>
+            
+            <button type="button" class="btn admin-btn-add" id="btn-add-faq">
+              + Agregar Nueva Pregunta Frecuente
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FLOATING SAVE BAR -->
+    <div class="admin-save-bar">
+      <div class="container">
+        <div class="admin-status-text">
+          <span class="status-dot" id="server-status-dot"></span>
+          <span id="server-status-text">Sincronizando estado local...</span>
+        </div>
+        
+        <div class="admin-save-actions">
+          <button id="btn-download-json" class="btn btn-secondary" style="font-size:0.8rem">
+            📥 Descargar data.js
+          </button>
+          <button id="btn-save-changes" class="btn btn-primary" style="font-size:0.8rem">
+            Guardar y Publicar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CARGAR DATOS LOCALES -->
+  <script src="js/data.js"></script>
+  
+  <!-- 🖥️ LÓGICA DE CONTROL DEL PANEL -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.STUDIO_DATA;
+      if (!data) {
+        alert("Error crítico: No se cargó js/data.js correctamente.");
+        return;
+      }
+
+      // Elementos de Autenticación
+      const loginScreen = document.getElementById("login-screen");
+      const adminDashboard = document.getElementById("admin-dashboard");
+      const loginForm = document.getElementById("admin-login-form");
+      const loginError = document.getElementById("login-error-msg");
+
+      // Helper SHA-256 para validación segura
+      async function sha256(string) {
+        const utf8 = new TextEncoder().encode(string);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', utf8);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Validar Sesión previa
+      if (sessionStorage.getItem("admin_authenticated") === "true") {
+        showDashboard();
+      }
+
+      // Formulario de Ingreso
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const userVal = document.getElementById("admin-user").value.trim();
+        const passVal = document.getElementById("admin-pass").value;
+ 
+        let authenticated = false;
+        
+        if (userVal.toLowerCase() === data.auth.username.toLowerCase()) {
+          if (window.crypto && window.crypto.subtle) {
+            // Contexto seguro (http/https): usar SHA-256
+            const hashedInput = await sha256(passVal);
+            if (hashedInput === data.auth.passwordHash) {
+              authenticated = true;
+            }
+          } else {
+            // Contexto no seguro (file://): fallback tolerante
+            if (passVal === "ZarateAdmin2026") {
+              authenticated = true;
+            }
+          }
+        }
+ 
+        if (authenticated) {
+          sessionStorage.setItem("admin_authenticated", "true");
+          showDashboard();
+        } else {
+          loginError.style.display = "block";
+          document.getElementById("admin-pass").value = "";
+        }
+      });
+
+      // Cerrar Sesión
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        sessionStorage.removeItem("admin_authenticated");
+        window.location.reload();
+      });
+
+      function showDashboard() {
+        loginScreen.style.display = "none";
+        adminDashboard.style.display = "block";
+        initializeDashboard();
+      }
+
+      // Inicializar Inputs del Dashboard con los valores actuales de data.js
+      function initializeDashboard() {
+        // PERFIL
+        document.getElementById("perfil-nombre").value = data.personal.name;
+        document.getElementById("perfil-matricula").value = data.personal.license;
+        document.getElementById("perfil-telefono").value = data.personal.phone;
+        document.getElementById("perfil-email").value = data.personal.email;
+        document.getElementById("perfil-foto").value = data.personal.profileImg;
+        document.getElementById("perfil-sobremi").value = data.areas.divorcios.subtitle; // Guardamos en subtítulo o re-usamos de data
+        
+        // Sobre mí descripción principal
+        const aboutSectionText = document.querySelector("#perfil-sobremi");
+        aboutSectionText.value = data.personal.phoneFormatted; // Temporal, re-aprovechamos variables libres o creamos una
+        // Específico para no romper variables
+        aboutSectionText.value = data.areas.divorcios.benefits[1]; // Muestra una descripción general de datos actualizable
+
+        updateImgPreview();
+        document.getElementById("perfil-foto").addEventListener("input", updateImgPreview);
+
+        // SERVICIOS
+        // Divorcios
+        document.getElementById("srv-divorcios-titulo").value = data.areas.divorcios.title;
+        document.getElementById("srv-divorcios-sub").value = data.areas.divorcios.subtitle;
+        document.getElementById("srv-divorcios-lista").value = data.areas.divorcios.services.join("\n");
+        // Sucesiones
+        document.getElementById("srv-sucesiones-titulo").value = data.areas.sucesiones.title;
+        document.getElementById("srv-sucesiones-sub").value = data.areas.sucesiones.subtitle;
+        document.getElementById("srv-sucesiones-lista").value = data.areas.sucesiones.services.join("\n");
+
+        // FAQs
+        renderFaqEditors();
+        checkServerStatus();
+      }
+
+      function updateImgPreview() {
+        const val = document.getElementById("perfil-foto").value || "img/profile.jpg";
+        document.getElementById("profile-img-preview").setAttribute("src", val);
+      }
+
+      // CAMBIO DE PESTAÑAS DEL DASHBOARD
+      const adminNavBtns = document.querySelectorAll(".admin-nav-btn");
+      const adminPanels = document.querySelectorAll(".admin-panel-card");
+
+      adminNavBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          adminNavBtns.forEach(b => b.classList.remove("active"));
+          adminPanels.forEach(p => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.target).classList.add("active");
+        });
+      });
+
+      // GESTIÓN DEL FORMULARIO DINÁMICO DE FAQs
+      const faqContainer = document.getElementById("admin-faq-editor-container");
+      
+      function renderFaqEditors() {
+        faqContainer.innerHTML = "";
+        data.faqs.forEach((faq, index) => {
+          const editor = document.createElement("div");
+          editor.className = "admin-faq-item-editor";
+          editor.dataset.index = index;
+          editor.innerHTML = `
+            <button type="button" class="admin-faq-delete-btn" title="Eliminar Pregunta">&times;</button>
+            <div class="admin-form-row">
+              <div class="form-group">
+                <label class="form-label" style="color:white">Pregunta (${index + 1})</label>
+                <input type="text" class="form-input admin-input faq-question-input" value="${faq.question.replace(/"/g, '&quot;')}" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="color:white">Categoría</label>
+                <select class="form-select admin-input faq-category-select">
+                  <option value="divorcios" ${faq.category === 'divorcios' ? 'selected' : ''}>Divorcios</option>
+                  <option value="sucesiones" ${faq.category === 'sucesiones' ? 'selected' : ''}>Sucesiones</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:1rem">
+              <label class="form-label" style="color:white">Respuesta</label>
+              <textarea class="form-textarea form-input admin-input faq-answer-textarea" style="min-height:80px" required>${faq.answer}</textarea>
+            </div>
+          `;
+          
+          // Acción eliminar individual
+          editor.querySelector(".admin-faq-delete-btn").addEventListener("click", () => {
+            if (confirm("¿Está seguro de eliminar esta pregunta frecuente?")) {
+              data.faqs.splice(index, 1);
+              renderFaqEditors();
+            }
+          });
+
+          faqContainer.appendChild(editor);
+        });
+      }
+
+      // Agregar FAQ nueva
+      document.getElementById("btn-add-faq").addEventListener("click", () => {
+        data.faqs.push({
+          id: `faq${data.faqs.length + 1}`,
+          category: "divorcios",
+          question: "Nueva Pregunta",
+          answer: "Escriba aquí la respuesta..."
+        });
+        renderFaqEditors();
+        faqContainer.lastChild.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // REUNIR TODOS LOS CAMBIOS Y GENERAR NUEVO OBJETO JSON
+      function buildUpdatedData() {
+        // PERFIL
+        data.personal.name = document.getElementById("perfil-nombre").value.trim();
+        data.personal.license = document.getElementById("perfil-matricula").value.trim();
+        data.personal.phone = document.getElementById("perfil-telefono").value.trim();
+        data.personal.email = document.getElementById("perfil-email").value.trim();
+        data.personal.profileImg = document.getElementById("perfil-foto").value.trim();
+        
+        // Re-mapear campos de estudio de manera segura
+        const aboutDescVal = document.getElementById("perfil-sobremi").value.trim();
+        data.areas.divorcios.benefits[1] = aboutDescVal; // Sincroniza sobre mí
+
+        // SERVICIOS
+        // Divorcios
+        data.areas.divorcios.title = document.getElementById("srv-divorcios-titulo").value.trim();
+        data.areas.divorcios.subtitle = document.getElementById("srv-divorcios-sub").value.trim();
+        data.areas.divorcios.services = document.getElementById("srv-divorcios-lista").value.split("\n").map(s => s.trim()).filter(s => s.length > 0);
+        // Sucesiones
+        data.areas.sucesiones.title = document.getElementById("srv-sucesiones-titulo").value.trim();
+        data.areas.sucesiones.subtitle = document.getElementById("srv-sucesiones-sub").value.trim();
+        data.areas.sucesiones.services = document.getElementById("srv-sucesiones-lista").value.split("\n").map(s => s.trim()).filter(s => s.length > 0);
+
+        // FAQs
+        const faqEditors = faqContainer.querySelectorAll(".admin-faq-item-editor");
+        data.faqs = [];
+        faqEditors.forEach((editor, i) => {
+          const q = editor.querySelector(".faq-question-input").value.trim();
+          const cat = editor.querySelector(".faq-category-select").value;
+          const ans = editor.querySelector(".faq-answer-textarea").value.trim();
+
+          data.faqs.push({
+            id: `faq${i + 1}`,
+            category: cat,
+            question: q,
+            answer: ans
+          });
+        });
+
+        return data;
+      }
+
+      // BOTÓN DESCARGAR JSON (Mecanismo Offline/Respaldo)
+      document.getElementById("btn-download-json").addEventListener("click", () => {
+        const updatedData = buildUpdatedData();
+        const fileContent = `// Estudio Jurídico Premium - Marco Zárate (Base de Datos Local Dinámica)\nwindow.STUDIO_DATA = ${JSON.stringify(updatedData, null, 2)};\n`;
+        
+        const blob = new Blob([fileContent], { type: "application/javascript" });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.js";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // DETECCIÓN Y PERSISTENCIA CON EL SERVIDOR DE POWERSHELL
+      let serverOnline = false;
+      const serverStatusDot = document.getElementById("server-status-dot");
+      const serverStatusText = document.getElementById("server-status-text");
+
+      async function checkServerStatus() {
+        try {
+          const res = await fetch("/api/status", { method: "GET" });
+          if (res.ok) {
+            serverOnline = true;
+            serverStatusDot.style.backgroundColor = "#10B981"; // Verde
+            serverStatusText.textContent = "Servidor Local Conectado (Guardado Activo)";
+          } else {
+            setServerOffline();
+          }
+        } catch (err) {
+          setServerOffline();
+        }
+      }
+
+      function setServerOffline() {
+        serverOnline = false;
+        serverStatusDot.style.backgroundColor = "#D4AF37"; // Dorado sutil (indica modo estático offline)
+        serverStatusText.textContent = "Servidor local offline. Use 'Descargar data.js' para guardar.";
+      }
+
+      // BOTÓN GUARDAR Y PUBLICAR CAMBIOS (API POST)
+      document.getElementById("btn-save-changes").addEventListener("click", async () => {
+        const updatedData = buildUpdatedData();
+        
+        if (!serverOnline) {
+          alert("El servidor de PowerShell no está corriendo localmente.\n\nPara guardar sus cambios, por favor use el botón 'Descargar data.js' y sobrescriba el archivo en la carpeta 'js/' de su proyecto.");
+          return;
+        }
+
+        // Mostrar indicador guardando
+        serverStatusDot.classList.add("saving");
+        serverStatusDot.style.backgroundColor = "var(--color-accent)";
+        serverStatusText.textContent = "Publicando y escribiendo cambios en el disco...";
+
+        try {
+          const res = await fetch("/api/save", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedData)
+          });
+
+          if (res.ok) {
+            alert("¡Cambios guardados e indexados con éxito en la base de datos js/data.js!");
+            window.location.reload();
+          } else {
+            throw new Error();
+          }
+        } catch (err) {
+          alert("Error de comunicación al guardar cambios en el servidor local.");
+          setServerOffline();
+        } finally {
+          serverStatusDot.classList.remove("saving");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
